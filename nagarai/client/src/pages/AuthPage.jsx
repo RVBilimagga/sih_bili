@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MailCheck, Lock, Eye, EyeOff, User, BookOpen, Sparkles, Loader2, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Mail, MailCheck, Lock, Eye, EyeOff, User, BookOpen, Sparkles, Loader2, X, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import ThemeToggle from '../components/ui/ThemeToggle';
@@ -104,6 +105,12 @@ export default function AuthPage() {
 
   return (
     <div className="relative flex min-h-screen bg-background">
+      <Link
+        to="/"
+        className="absolute left-4 top-4 z-20 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:text-white/70 lg:hover:bg-white/10 lg:hover:text-white"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" /> NagarAI
+      </Link>
       <ThemeToggle className="absolute right-4 top-4 z-20" />
 
       {/* Left: brand panel */}
